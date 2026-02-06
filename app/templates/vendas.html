@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Vendas</h2>
+
+<a href="/venda/nova">Registrar Venda +</a>
+
+<br><br>
+
+<table border="1">
+    <tr>
+        <th>Cliente</th>
+        <th>Valor Total</th>
+        <th>Data</th>
+    </tr>
+
+    {% for venda in vendas %}
+    <tr>
+        <td>{{ venda.cliente_nome }}</td>
+        <td>R$ {{ venda.valor_total }}</td>
+        <td>{{ venda.data }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

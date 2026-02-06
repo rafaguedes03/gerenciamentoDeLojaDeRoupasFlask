@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Produtos</h2>
+
+<form method="get">
+    <input type="text" name="busca" placeholder="Buscar produto">
+    <button type="submit">Buscar</button>
+</form>
+
+<br>
+
+<a href="/produto/novo">Cadastrar Produto +</a>
+
+<br><br>
+
+<table border="1">
+    <tr>
+        <th>Nome</th>
+        <th>Quantidade</th>
+        <th>Valor Unitário</th>
+        <th>Ações</th>
+    </tr>
+
+    {% for produto in produtos %}
+    <tr>
+        <td>{{ produto.nome }}</td>
+        <td>{{ produto.quantidade }}</td>
+        <td>R$ {{ produto.valor_unitario }}</td>
+        <td>
+            <a href="#">Excluir</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}
